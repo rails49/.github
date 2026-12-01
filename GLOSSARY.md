@@ -105,6 +105,29 @@ In `control`, a point near a block end, `<block>.<end>`, which a report names
 ([its GLOSSARY.md](https://github.com/rails49/control/blob/main/GLOSSARY.md)).
 _Avoid_: a translator mapping an `occupancy` id to `<block>.<end>`
 
+**Report delay**:
+The time from a train's head reaching the point a sensor watches to the
+`occupied` report on the bus. It is a figure of the hardware that watches the
+sensor, measured for each setup
+([`tc49/layout/sensor`](https://github.com/rails49/control/blob/main/docs/BUS.md#event-inventory)).
+_Avoid_: latency, lag
+
+**Spread**:
+The longest report delay minus the shortest, over repeated passes of a train.
+_Avoid_: jitter, variance
+
+**False occupied**:
+A report of `occupied` with nothing at the point the sensor watches, such as a
+hand reaching over the layout. In `control` it is one cause of an unexplained
+reading
+([its GLOSSARY.md](https://github.com/rails49/control/blob/main/GLOSSARY.md)).
+_Avoid_: phantom (`detector`'s word for one frame), false positive
+
+**False clear**:
+A report of `clear` while a train is at the point the sensor watches, such as
+the gap between two cars.
+_Avoid_: miss (`detector`'s word for one frame), false negative
+
 **Occupancy service**:
 `occupancy-service`'s word, owned by its
 [`GLOSSARY.md`](https://github.com/rails49/occupancy-service/blob/main/GLOSSARY.md).

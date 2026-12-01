@@ -113,7 +113,8 @@ sensor, measured for each setup
 _Avoid_: latency, lag
 
 **Spread**:
-The longest report delay minus the shortest, over repeated passes of a train.
+How much report delay varies over repeated passes of a train: its 95th
+percentile minus its 5th.
 _Avoid_: jitter, variance
 
 **False occupied**:

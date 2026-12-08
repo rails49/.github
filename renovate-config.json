@@ -1,0 +1,51 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Moves every rails49 pin and nothing else. See docs/PINS.md.",
+  "dependencyDashboard": {
+    "enabled": false
+  },
+  "vulnerabilityAlerts": {
+    "enabled": false
+  },
+  "semanticCommits": "disabled",
+  "commitMessageAction": "Bump",
+  "commitMessageTopic": "{{{replace '^(@rails49/|rails49-)' '' depName}}}",
+  "commitMessageExtra": "to {{#if (equals updateType 'digest')}}{{{newDigestShort}}}{{else}}{{{prettyNewVersion}}}{{/if}}",
+  "automerge": true,
+  "automergeType": "pr",
+  "platformAutomerge": true,
+  "automergeStrategy": "rebase",
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "occupancy-service's DETECTOR_VERSION build argument.",
+      "managerFilePatterns": ["/(^|/)[^/]*Dockerfile$/"],
+      "matchStrings": ["ARG DETECTOR_VERSION=(?<currentValue>\\S+)"],
+      "depNameTemplate": "rails49-detector",
+      "datasourceTemplate": "pypi",
+      "versioningTemplate": "pep440"
+    },
+    {
+      "customType": "regex",
+      "description": "occupancy-service's OCCUPANCY_COMMIT follows the head of rails49/occupancy's main.",
+      "managerFilePatterns": ["/(^|/)compose\\.yaml$/"],
+      "matchStrings": ["OCCUPANCY_COMMIT: (?<currentDigest>[0-9a-f]{40})"],
+      "currentValueTemplate": "main",
+      "depNameTemplate": "occupancy",
+      "packageNameTemplate": "https://github.com/rails49/occupancy",
+      "datasourceTemplate": "git-refs"
+    }
+  ],
+  "packageRules": [
+    {
+      "description": "Third-party pins stay where they are.",
+      "matchPackageNames": ["*"],
+      "enabled": false
+    },
+    {
+      "description": "rails49 pins move. rails49-testing is a test-only git dependency, not a pin.",
+      "matchDepNames": ["@rails49/*", "rails49-*", "occupancy", "!rails49-testing"],
+      "enabled": true
+    }
+  ]
+}

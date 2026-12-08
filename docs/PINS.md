@@ -68,7 +68,11 @@ The maintainer does these once, by hand.
    is already installed), and pick the rails49 organisation.
 3. Choose "Only select repositories", select occupancy and
    occupancy-service, and save. If Mend asks to authorise its
-   developer portal with GitHub, accept. Nothing else needs setting there.
+   developer portal with GitHub, accept. When the portal onboards the
+   organisation, choose the product "Renovate Only" and the mode "Scan and
+   Alert". The default mode, "Scan Only", sets Renovate to silent: it opens
+   no PRs. The organisation's page then shows "Dependency Updates
+   (Renovate): Interactive".
 4. Make `validate` a required check on this repository's `main`, with the
    same rules as the other repositories' `main`:
 

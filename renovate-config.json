@@ -37,6 +37,17 @@
       "depNameTemplate": "occupancy",
       "packageNameTemplate": "https://github.com/rails49/occupancy",
       "datasourceTemplate": "git-refs"
+    },
+    {
+      "customType": "regex",
+      "description": "A model pin: one file of a model tag and its sha256. See docs/MODELS.md.",
+      "managerFilePatterns": ["/(^|/)[^/]*Dockerfile$/", "/^ui/modelCopy\\.ts$/"],
+      "matchStrings": [
+        "https://github\\.com/(?<packageName>rails49/[a-z0-9-]+)/releases/download/(?<currentValue>model-[0-9]{4}-[0-9]{2}-[0-9]{2}[a-z]?)/[^#\\s'\"]+#sha256=(?<currentDigest>[0-9a-f]{64})"
+      ],
+      "depNameTemplate": "{{{replace 'rails49/' '' packageName}}} model",
+      "datasourceTemplate": "github-release-attachments",
+      "versioningTemplate": "rpm"
     }
   ],
   "packageRules": [
@@ -47,8 +58,13 @@
     },
     {
       "description": "rails49 pins move. look moves by its own release workflow; rails49-testing is a test-only git dependency, not a pin.",
-      "matchDepNames": ["@rails49/*", "rails49-*", "occupancy", "!@rails49/look", "!rails49-testing"],
+      "matchDepNames": ["@rails49/*", "rails49-*", "occupancy", "* model", "!@rails49/look", "!rails49-testing"],
       "enabled": true
+    },
+    {
+      "description": "A model pin moves to a model tag, never to a runtime's vX.Y.Z in the same repository.",
+      "matchDatasources": ["github-release-attachments"],
+      "allowedVersions": "/^model-/"
     }
   ]
 }

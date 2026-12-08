@@ -16,10 +16,20 @@ adds `b`, a third `c`: `model-2026-12-08b`.
 | `rails49/classifier` | `classifier.onnx`, `classifier.json` |
 
 Each file keeps its name in every model tag. Renovate finds a pinned file in
-a new model tag by its name.
+a new model tag by its name. The publisher gives the trained files these names
+before attaching them. The classifier's `uv run train` writes
+`runs/baseline/<size>-<archive>.onnx` and the JSON file beside it, one pair for
+each input size and fold. The detector's `detector/export_onnx.py` writes
+`detector.onnx`, `detector.json` and `detector_int8.ort` in `detector/models/`,
+with intermediate files beside them that a model tag does not hold.
 
-The JSON file holds the values a runtime needs beside the model, and its
-`format` field. Each runtime reads one format and refuses any other.
+The JSON file holds the values a runtime needs beside the model, and a
+`format` field. Each runtime defines the one `format` value it reads, and
+refuses a JSON file that states another, or none, so the JSON file must state
+that value. Where each runtime gives it: for both detector runtimes, detector's
+[`SPEC.md` § The JSON file beside a model](https://github.com/rails49/detector/blob/main/SPEC.md#the-json-file-beside-a-model);
+for `rails49-classifier`, classifier's
+[README § Python package](https://github.com/rails49/classifier#python-package).
 
 The notes state:
 
@@ -32,11 +42,11 @@ The notes state:
 ## Publish a model
 
 From the machine that trained the model, in the training repository's
-checkout, with the exported files in `models/`:
+checkout, with the files under their model tag names:
 
 ```bash
 gh release create model-2026-12-08 --title model-2026-12-08 --notes-file notes.md \
-  models/detector.onnx models/detector_int8.ort models/detector.json
+  detector/models/detector.onnx detector/models/detector_int8.ort detector/models/detector.json
 ```
 
 No workflow publishes a model: CI has no model.
@@ -86,8 +96,11 @@ the model tag URL. The model tag URL is the pin with
 `/releases/download/<model tag>/<file>#sha256=…` turned into
 `/releases/tag/<model tag>`.
 
-An empty detector pin builds with no detector model and the detector off: the
-occupancy service runs without it, and the UI's live view reports no model.
+A consumer may leave its detector pins empty. What it builds then is in its
+own doc: occupancy-service's
+[README § Models](https://github.com/rails49/occupancy-service#models), and
+occupancy's
+[`docs/SYSTEM.md` § The model](https://github.com/rails49/occupancy/blob/main/docs/SYSTEM.md#the-model).
 Renovate moves only a pin that is set; a person sets the first one.
 
 ## Try an unpublished model on a box

@@ -13,9 +13,8 @@ repository's root.
 | r49, classifier | `rails49-*==<version>` in occupancy-service's `pyproject.toml` | PyPI |
 | detector | `ARG DETECTOR_VERSION=<version>` in occupancy-service's `deploy/service.Dockerfile` | PyPI's `rails49-detector` |
 | occupancy | `OCCUPANCY_COMMIT: <commit>` in occupancy-service's `compose.yaml` | the head of `rails49/occupancy`'s `main` |
-| detector model | the `detector_int8.ort` and `detector.json` pins in occupancy's `ui/modelCopy.ts` | `rails49/detector`'s model tags |
-| detector model | the `detector.onnx` and `detector.json` pins in occupancy-service's `deploy/service.Dockerfile` | `rails49/detector`'s model tags |
-| classifier model | the `classifier.onnx` and `classifier.json` pins in occupancy-service's `deploy/service.Dockerfile` | `rails49/classifier`'s model tags |
+| detector model | the detector's model pins ([`MODELS.md`](MODELS.md#a-consumers-pin)) | `rails49/detector`'s model tags |
+| classifier model | the classifier's model pins ([`MODELS.md`](MODELS.md#a-consumers-pin)) | `rails49/classifier`'s model tags |
 
 A look tag ships look through look's own release workflow, not Renovate.
 

@@ -1,5 +1,10 @@
 # rails49/.github
 
+gate: npx --yes --package renovate -- renovate-config-validator --strict --no-global renovate-config.json
+
+`renovate-config.json` is the Renovate preset every repository that pins
+something extends. What it moves and the one-time setup: `docs/PINS.md`.
+
 ## Agent skills
 
 The rules every rails49 repository shares are this repository's

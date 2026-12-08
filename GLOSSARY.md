@@ -50,6 +50,16 @@ full outside `installation`; in `dccex` a release is a firmware's
 ([#71](https://github.com/rails49/.github/issues/71)).
 _Avoid_: version, tag, deployment, release (outside `installation`)
 
+**Pin**:
+The exact version or commit of another rails49 repository that a repository
+names, once, to build or run with. How each pin moves is
+[docs/PINS.md](docs/PINS.md).
+_Avoid_: dependency version, lock
+
+**Bump PR**:
+A pull request that moves one pin to the newest version or commit of its
+source ([docs/PINS.md](docs/PINS.md)).
+
 **Door**:
 The one thing in front of everything a browser reaches on a box. It holds the
 certificate for every label under the installation's name and sends each

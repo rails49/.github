@@ -11,6 +11,9 @@
   "commitMessageAction": "Bump",
   "commitMessageTopic": "{{{replace '^(@rails49/|rails49-)' '' depName}}}",
   "commitMessageExtra": "to {{#if (equals updateType 'digest')}}{{{newDigestShort}}}{{else}}{{{prettyNewVersion}}}{{/if}}",
+  "digest": {
+    "commitMessageTopic": "{{{depName}}}"
+  },
   "automerge": true,
   "automergeType": "pr",
   "platformAutomerge": true,

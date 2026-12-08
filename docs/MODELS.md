@@ -1,0 +1,107 @@
+# Models
+
+How a model is published, and how a consumer pins it, downloads it and checks
+it. Renovate moves the pins: [`PINS.md`](PINS.md).
+
+## Model tag
+
+A model is published as a GitHub Release in the repository that trains it,
+under a model tag apart from the runtime's `vX.Y.Z`. The tag is
+`model-YYYY-MM-DD`, dated on the day it is published. A second one that day
+adds `b`, a third `c`: `model-2026-12-08b`.
+
+| Repository | Files |
+| --- | --- |
+| `rails49/detector` | `detector.onnx` (FP32, for the occupancy service), `detector_int8.ort` (INT8, for the browser), `detector.json` |
+| `rails49/classifier` | `classifier.onnx`, `classifier.json` |
+
+Each file keeps its name in every model tag. Renovate finds a pinned file in
+a new model tag by its name.
+
+The JSON file holds the values a runtime needs beside the model, and its
+`format` field. Each runtime reads one format and refuses any other.
+
+The notes state:
+
+- the commit of the r49 corpus the model was trained on;
+- what was measured, and on which images. A person decides that a model is
+  good enough; no gate does
+  ([detector ADR 0007](https://github.com/rails49/detector/blob/main/docs/adr/0007-no-automated-model-gate.md)).
+  A model not measured on held-out images says so.
+
+## Publish a model
+
+From the machine that trained the model, in the training repository's
+checkout, with the exported files in `models/`:
+
+```bash
+gh release create model-2026-12-08 --title model-2026-12-08 --notes-file notes.md \
+  models/detector.onnx models/detector_int8.ort models/detector.json
+```
+
+No workflow publishes a model: CI has no model.
+
+## A consumer's pin
+
+A consumer pins each file it loads with one pin: the file's download URL in
+its model tag, and `#sha256=` with the file's sha256.
+
+```text
+https://github.com/rails49/<repository>/releases/download/<model tag>/<file>#sha256=<64 hex digits>
+```
+
+| Consumer | Where | Pins |
+| --- | --- | --- |
+| occupancy-service | `deploy/service.Dockerfile` | `detector.onnx`, `detector.json`, `classifier.onnx`, `classifier.json` |
+| occupancy | `ui/modelCopy.ts` | `detector_int8.ort`, `detector.json` |
+
+In a Dockerfile a pin is an `ARG`:
+
+```dockerfile
+ARG DETECTOR_ONNX=https://github.com/rails49/detector/releases/download/model-2026-12-08/detector.onnx#sha256=0f3c9b1e6d2a4c8e7b5f1a9d3e6c2b8f4a7d1e5c9b3f6a2d8e4c1b7f5a9d3e6c
+ARG DETECTOR_JSON=https://github.com/rails49/detector/releases/download/model-2026-12-08/detector.json#sha256=7a1d4e8b2c6f9a3d5e1b7c4f8a2d6e9b3c5f1a7d4e8b2c6f9a3d5e1b7c4f8a2d
+```
+
+In TypeScript it is a string constant:
+
+```ts
+export const DETECTOR_ORT =
+  'https://github.com/rails49/detector/releases/download/model-2026-12-08/detector_int8.ort#sha256=3b8e1f5a9c2d6e4b7f1a3c8d5e9b2f6a4c7d1e8b3f5a9c2d6e4b7f1a3c8d5e9b';
+```
+
+The URL and its sha256 stay on one line. A model's pins in one consumer name
+the same model tag, and Renovate moves them in one bump PR.
+
+## The build
+
+At build time the consumer, for each pin:
+
+1. downloads the URL without its `#sha256=` part;
+2. checks the file's sha256 against the pin, and stops the build if it
+   differs;
+3. puts the file at a fixed path, under the name the model tag gives it.
+
+Beside a detector model file it ships the detector's license, the AGPL, and
+the model tag URL. The model tag URL is the pin with
+`/releases/download/<model tag>/<file>#sha256=…` turned into
+`/releases/tag/<model tag>`.
+
+An empty detector pin builds with no detector model and the detector off: the
+occupancy service runs without it, and the UI's live view reports no model.
+Renovate moves only a pin that is set; a person sets the first one.
+
+## Try an unpublished model on a box
+
+Build the occupancy service image with the file and deploy it:
+
+1. Serve the folder that holds the exported files on the local network, for
+   example `python3 -m http.server 8000`.
+2. On a branch of occupancy-service, point the pins at those files, for
+   example
+   `ARG DETECTOR_ONNX=http://192.0.2.10:8000/detector.onnx#sha256=<sha256>`,
+   and push it.
+3. Deploy the branch: `scripts/deploy.sh <user>@<box> <branch>`. The box
+   builds the image and starts it.
+
+Delete the branch when done. A model that is good enough is published as a
+model tag.

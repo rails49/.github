@@ -13,8 +13,16 @@ repository's root.
 | r49, classifier | `rails49-*==<version>` in occupancy-service's `pyproject.toml` | PyPI |
 | detector | `ARG DETECTOR_VERSION=<version>` in occupancy-service's `deploy/service.Dockerfile` | PyPI's `rails49-detector` |
 | occupancy | `OCCUPANCY_COMMIT: <commit>` in occupancy-service's `compose.yaml` | the head of `rails49/occupancy`'s `main` |
+| detector model | the `detector_int8.ort` and `detector.json` pins in occupancy's `ui/modelCopy.ts` | `rails49/detector`'s model tags |
+| detector model | the `detector.onnx` and `detector.json` pins in occupancy-service's `deploy/service.Dockerfile` | `rails49/detector`'s model tags |
+| classifier model | the `classifier.onnx` and `classifier.json` pins in occupancy-service's `deploy/service.Dockerfile` | `rails49/classifier`'s model tags |
 
 A look tag ships look through look's own release workflow, not Renovate.
+
+A model pin is a file's URL in its model tag and the file's sha256
+([`MODELS.md`](MODELS.md)). A bump PR moves the model tag and the sha256
+together, and moves a model's two pins in one consumer together. A model pin
+moves only to another model tag, never to the runtime's `vX.Y.Z`.
 
 Renovate moves nothing else: third-party packages, base images, actions and
 `rails49-testing` (a test-only git dependency) stay where they are.
@@ -29,7 +37,8 @@ marker:
 ## A bump PR
 
 - Its title and commit name the source and the new version or commit:
-  "Bump r49 to v0.4.0", "Bump occupancy to e1edff2".
+  "Bump r49 to v0.4.0", "Bump occupancy to e1edff2", "Bump detector model to
+  model-2026-12-08".
 - It updates the repository's lockfile with the pin.
 - It merges itself by rebase, through GitHub's auto-merge, once the
   repository's required check passes. Every version jump does, a 0.x minor

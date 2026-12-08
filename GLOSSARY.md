@@ -60,6 +60,18 @@ _Avoid_: dependency version, lock
 A pull request that moves one pin to the newest version or commit of its
 source ([docs/PINS.md](docs/PINS.md)).
 
+**Model**:
+A trained network: its files and the JSON file beside them, published under a
+model tag in the repository that trains it
+([#102](https://github.com/rails49/.github/issues/102)).
+_Avoid_: weights, checkpoint
+
+**Model tag**:
+The tag that publishes one model, apart from the runtime's `vX.Y.Z`. A
+consumer pins a model by its model tag
+([#102](https://github.com/rails49/.github/issues/102)).
+_Avoid_: model release, model version
+
 **Door**:
 The one thing in front of everything a browser reaches on a box. It holds the
 certificate for every label under the installation's name and sends each

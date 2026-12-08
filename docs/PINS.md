@@ -9,13 +9,14 @@ repository's root.
 
 | Pin | Where | Source |
 | --- | --- | --- |
-| look | `github:rails49/look#v<version>` in a `package.json` | look's `v*` tags |
 | r49, detector | `@rails49/*` in occupancy's pnpm catalog | npm |
 | r49, classifier | `rails49-*==<version>` in occupancy-service's `pyproject.toml` | PyPI |
 | detector | `ARG DETECTOR_VERSION=<version>` in occupancy-service's `deploy/service.Dockerfile` | PyPI's `rails49-detector` |
 | occupancy | `OCCUPANCY_COMMIT: <commit>` in occupancy-service's `compose.yaml` | the head of `rails49/occupancy`'s `main` |
 
-Nothing else moves: third-party packages, base images, actions and
+A look tag ships look through look's own release workflow, not Renovate.
+
+Renovate moves nothing else: third-party packages, base images, actions and
 `rails49-testing` (a test-only git dependency) stay where they are.
 
 The `OCCUPANCY_COMMIT` line carries the full 40-character commit and no
@@ -28,7 +29,7 @@ marker:
 ## A bump PR
 
 - Its title and commit name the source and the new version or commit:
-  "Bump look to v0.19.0", "Bump r49 to v0.4.0", "Bump occupancy to e1edff2".
+  "Bump r49 to v0.4.0", "Bump occupancy to e1edff2".
 - It updates the repository's lockfile with the pin.
 - It merges itself by rebase, through GitHub's auto-merge, once the
   repository's required check passes. Every version jump does, a 0.x minor
@@ -61,13 +62,12 @@ npx --yes --package renovate -- renovate-config-validator --strict --no-global r
 
 The maintainer does these once, by hand.
 
-1. Merge the `renovate.json` of control, dccex, installation, occupancy and
-   occupancy-service first. A repository without one gets an onboarding PR
+1. Merge the `renovate.json` of occupancy and occupancy-service first. A repository without one gets an onboarding PR
    from Renovate when the app is installed; close it.
 2. Open <https://github.com/apps/renovate>, choose Install (Configure if it
    is already installed), and pick the rails49 organisation.
-3. Choose "Only select repositories", select control, dccex, installation,
-   occupancy and occupancy-service, and save. If Mend asks to authorise its
+3. Choose "Only select repositories", select occupancy and
+   occupancy-service, and save. If Mend asks to authorise its
    developer portal with GitHub, accept. Nothing else needs setting there.
 4. Make `validate` a required check on this repository's `main`, with the
    same rules as the other repositories' `main`:

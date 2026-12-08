@@ -43,8 +43,8 @@
       "enabled": false
     },
     {
-      "description": "rails49 pins move. rails49-testing is a test-only git dependency, not a pin.",
-      "matchDepNames": ["@rails49/*", "rails49-*", "occupancy", "!rails49-testing"],
+      "description": "rails49 pins move. look moves by its own release workflow; rails49-testing is a test-only git dependency, not a pin.",
+      "matchDepNames": ["@rails49/*", "rails49-*", "occupancy", "!@rails49/look", "!rails49-testing"],
       "enabled": true
     }
   ]

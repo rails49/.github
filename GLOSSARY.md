@@ -24,7 +24,9 @@ _Avoid_: surface, frontend, app (a deployment unit in `control`)
 
 **Box**:
 The computer an installation runs on, with the apps on it. Text a person
-reads on a page calls it the **server**; code, ADRs and docs say box.
+reads on a page calls it the **server**; code, ADRs and docs say box. What a
+box runs on is installation's
+[README](https://github.com/rails49/installation#what-a-box-runs-on).
 _Avoid_: host, machine
 
 **Installation**:

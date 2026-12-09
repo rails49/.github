@@ -5,8 +5,10 @@ binds control's apps and UI, occupancy-service, dccex, the JMRI bridge,
 installation's door and page, and look's band. Programs that run offline,
 `r49`, `classifier` and `detector`, are not bound. Control's
 [GOALS.md](https://github.com/rails49/control/blob/main/docs/GOALS.md)
-applies it to the railroad. Words follow [GLOSSARY.md](../GLOSSARY.md). This
-states the target:
+applies it to the railroad.
+[ADR-0026](adr/0026-a-failure-takes-out-of-use-only-what-it-names-and-every-report-is-believed.md)
+records why. Words follow [GLOSSARY.md](../GLOSSARY.md). This states the
+target:
 [#61](https://github.com/rails49/.github/issues/61) tracks the work in
 programs that do not do this yet.
 

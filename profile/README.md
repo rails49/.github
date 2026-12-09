@@ -40,12 +40,6 @@ mean starting fresh.
 - **[jmri](https://github.com/rails49/jmri)** (planned) — a translator between
   control and JMRI.
 
-## Signals
-
-- **[dcc-led](https://github.com/rails49/dcc-led)** (hardware design, no
-  firmware) — a small 8-channel LED driver, powered and controlled by DCC, that
-  sets signal aspects from DCC commands.
-
 ## Set up a box
 
 - **[installation](https://github.com/rails49/installation)** (alpha) — what

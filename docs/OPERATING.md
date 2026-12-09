@@ -98,6 +98,8 @@ the trains a failure strands. A person repairs.
 - Degraded running is tested by publishing the device rows and events in
   tests (control
   [ADR-0096](https://github.com/rails49/control/blob/main/docs/adr/0096-invariants-are-stated-over-what-the-bus-shows-and-checked-in-tests.md)).
-  The simulator produces no failures. The checks on the steel are the gate.
+  The simulator produces no failures. The checks on the physical layout
+  ([control#1155](https://github.com/rails49/control/issues/1155)) were not
+  run.
 - An extended failure, or one on a small railroad, may leave nothing that
   can run.

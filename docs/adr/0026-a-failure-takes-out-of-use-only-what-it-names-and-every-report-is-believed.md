@@ -27,8 +27,8 @@ What has run:
 - The four checks of
   [control#1155](https://github.com/rails49/control/issues/1155) on the
   physical layout were not run, by the owner's decision of 2026-12-07 and
-  2026-12-09. The cases are tested in software. Every sensor reading
-  `unknown` after the power is turned off is seen at every start. Sensors
+  2026-12-09. The cases are tested in software. Every sensor reads `unknown`
+  when the power is turned off, which the owner has seen many times. Sensors
   that read occupied and clear again when a person leans over the layout have
   caused no trouble in operation. No rate of intermittent sensor failures was
   measured.
@@ -78,12 +78,10 @@ out of use and the accepted limits.
   unexplained reading until control#1154. It stops every train for a failure
   that touches one, and a person presses to start the railroad again after
   each brief failure.
-- **Plausibility checks.** A check that overrules a report puts a guess where
-  the device's answer was, which
-  [control ADR-0050](https://github.com/rails49/control/blob/main/docs/adr/0050-broken-hardware-is-reported-never-worked-around.md)
-  forbids. Acting on it needs a guess which train a reading belongs to.
-- **A second detector at each sensor.** It doubles what a person installs and
-  repairs, and two detectors that disagree are one more failure to report.
+- **Plausibility checks and a second detector.** Either overrules a report
+  with a guess: which reading is wrong, or which train a reading belongs to.
+  [Control ADR-0050](https://github.com/rails49/control/blob/main/docs/adr/0050-broken-hardware-is-reported-never-worked-around.md)
+  forbids a stand-in for the answer a device gave.
 - **Retries.** A retry hides a failure until it clears or comes back later.
   Control ADR-0050 rules out the queue that does the same.
 - **Use resumed by a press.** Each brief failure would call a person to a UI

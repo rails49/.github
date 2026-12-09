@@ -52,7 +52,9 @@ Both trainers follow these rules. The words are in
   commit, and a model from it is not published.
 - A held-out image is never trained on, never chooses weights and never sets a
   threshold. The published model trains on every labeled-complete image that is
-  not on the held-out list.
+  not on the held-out list. The detector keeps about a fifth of those, in whole
+  placements, as validation images: they choose its weights and are not trained
+  on.
 - A trainer stops, naming the images, when a placement has images on both
   sides of the list.
 - There are three folds, over the labeled-complete images not on the list. A

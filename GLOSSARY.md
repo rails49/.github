@@ -142,16 +142,40 @@ percentile minus its 5th.
 _Avoid_: jitter, variance
 
 **False occupied**:
-A report of `occupied` with nothing at the point the sensor watches, such as a
-hand reaching over the layout. In `control` it is one cause of an unexplained
-reading
+A report or a classifier's score of `occupied` with nothing at the point the
+sensor watches, such as a hand reaching over the layout. In `control` it is
+one cause of an unexplained reading
 ([its GLOSSARY.md](https://github.com/rails49/control/blob/main/GLOSSARY.md)).
 _Avoid_: phantom (`detector`'s word for one frame), false positive
 
 **False clear**:
-A report of `clear` while a train is at the point the sensor watches, such as
-the gap between two cars.
+A report or a classifier's score of `clear` while a train is at the point the
+sensor watches, such as the gap between two cars.
 _Avoid_: miss (`detector`'s word for one frame), false negative
+
+**Held-out image**:
+An image no model of the project is trained on. It never chooses which
+weights to keep and never sets a threshold. It only measures a model, and the
+same held-out images measure every model compared against one another. The
+held-out list names them
+([docs/MODELS.md](docs/MODELS.md#what-a-model-trains-on-and-is-measured-on)).
+_Avoid_: test image
+
+**Held-out list**:
+r49's word, owned by its
+[`GLOSSARY.md`](https://github.com/rails49/r49/blob/main/GLOSSARY.md).
+
+**Placement**:
+r49's word, owned by its
+[`GLOSSARY.md`](https://github.com/rails49/r49/blob/main/GLOSSARY.md).
+
+**Checked point**:
+r49's word, owned by its
+[`GLOSSARY.md`](https://github.com/rails49/r49/blob/main/GLOSSARY.md).
+
+**Position**:
+`classifier`'s word, owned by its
+[`GLOSSARY.md`](https://github.com/rails49/classifier/blob/main/GLOSSARY.md).
 
 **Occupancy service**:
 `occupancy-service`'s word, owned by its

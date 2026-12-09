@@ -18,9 +18,9 @@ adds `b`, a third `c`: `model-2026-12-08b`.
 Each file keeps its name in every model tag. Renovate finds a pinned file in
 a new model tag by its name. The publisher gives the trained files these names
 before attaching them. The classifier's `uv run train` writes
-`runs/baseline/<size>.onnx` and the JSON file beside it, the model trained on
-all archives, with a pair for each fold beside them that a model tag does not
-hold. The detector's `detector/export_onnx.py` writes
+`runs/baseline/<size>.onnx` and the JSON file beside it, the main model, with
+a pair for each fold beside them that a model tag does not hold. The
+detector's `detector/export_onnx.py` writes
 `detector.onnx`, `detector.json` and `detector_int8.ort` in `detector/models/`,
 with intermediate files beside them that a model tag does not hold.
 
@@ -35,10 +35,42 @@ for `rails49-classifier`, classifier's
 The notes state:
 
 - the commit of the r49 corpus the model was trained on;
+- the figures of the previous model beside the new model's, from the run's
+  score of the newest model tag on the held-out list;
 - what was measured, and on which images. A person decides that a model is
   good enough; no gate does
   ([detector ADR 0007](https://github.com/rails49/detector/blob/main/docs/adr/0007-no-automated-model-gate.md)).
   A model not measured on held-out images says so.
+
+## What a model trains on and is measured on
+
+Both trainers follow these rules. The words are in
+[`GLOSSARY.md`](../GLOSSARY.md).
+
+- A run trains on r49 `main` as of its start and records the commit in its run
+  directory. An option fixes the commit. A run from a local path records no
+  commit, and a model from it is not published.
+- A held-out image is never trained on, never chooses weights and never sets a
+  threshold. The published model trains on every labeled-complete image that is
+  not on the held-out list.
+- A trainer stops, naming the images, when a placement has images on both
+  sides of the list.
+- There are three folds, over the labeled-complete images not on the list. A
+  placement is whole and belongs to the archive of its first image. Archives
+  are taken in order of id, and an archive's placements in order of their
+  first image's filename. They are dealt to the three folds in turn, and the
+  turn carries on from one archive to the next.
+- A fold model trains on the other two folds for a fixed length and keeps its
+  last weights. It predicts its own fold. The main model predicts the held-out
+  images.
+- Each run scores the newest model tag of its repository on the held-out list,
+  with the code that scores the new model. Figures are given per archive and
+  in total. With no model tag, the run says so.
+- Each run writes its predictions to a file in its run directory, in the format
+  occupancy defines
+  ([rails49/occupancy#437](https://github.com/rails49/occupancy/issues/437)).
+- A model tag's notes give the previous model's figures beside the new
+  model's ([Model tag](#model-tag)).
 
 ## Publish a model
 

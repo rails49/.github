@@ -18,8 +18,9 @@ adds `b`, a third `c`: `model-2026-12-08b`.
 Each file keeps its name in every model tag. Renovate finds a pinned file in
 a new model tag by its name. The publisher gives the trained files these names
 before attaching them. The classifier's `uv run train` writes
-`runs/baseline/<size>-<archive>.onnx` and the JSON file beside it, one pair for
-each input size and fold. The detector's `detector/export_onnx.py` writes
+`runs/baseline/<size>.onnx` and the JSON file beside it, the model trained on
+all archives, with a pair for each fold beside them that a model tag does not
+hold. The detector's `detector/export_onnx.py` writes
 `detector.onnx`, `detector.json` and `detector_int8.ort` in `detector/models/`,
 with intermediate files beside them that a model tag does not hold.
 

@@ -24,11 +24,12 @@ detector's `detector/export_onnx.py` writes
 `detector.onnx` and `detector.json` in `detector/models/`, with intermediate
 files beside them that a model tag does not hold.
 
-The findings file is the run's score of the model on the held-out images, the
+A findings file is the run's score of the model on the held-out images, the
 file a person reviews labels with. The detector's is the run's
-`predictions.json`, which the occupancy service fetches for label review; the
-classifier's is the run's `scored-positions.json`. Neither is a pinned model
-file. The format of each is its trainer's.
+`predictions.json`; the classifier's is the run's `scored-positions.json`. Both
+are in the model tag, and neither is pinned. The occupancy service fetches the
+newest model tag's copy of each for label review. Occupancy defines both formats
+in [`docs/SYSTEM.md` § Findings files](https://github.com/rails49/occupancy/blob/main/docs/SYSTEM.md#findings-files).
 
 The JSON file holds the values a runtime needs beside the model, and a
 `format` field. Each runtime defines the one `format` value it reads, and
@@ -73,11 +74,11 @@ Both trainers follow these rules. The words are in
   images.
 - Each run scores the newest model tag of its repository on the held-out list,
   with the code that scores the new model. Figures are given per archive, per
-  pose and in total. A pose is the camera position the images of an archive
-  share ([`GLOSSARY.md`](../GLOSSARY.md)). With no model tag, the run says so.
-- Each run writes its predictions to a file in its run directory, in the format
+  [pose](../GLOSSARY.md) and in total. Archives that share a reference image
+  count as one pose. With no model tag, the run says so.
+- Each run writes its findings file to its run directory, in the format
   occupancy defines
-  ([rails49/occupancy#437](https://github.com/rails49/occupancy/issues/437)).
+  ([`docs/SYSTEM.md` § Findings files](https://github.com/rails49/occupancy/blob/main/docs/SYSTEM.md#findings-files)).
 - A model tag's notes give the previous model's figures beside the new
   model's ([Model tag](#model-tag)).
 

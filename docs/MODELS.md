@@ -12,8 +12,8 @@ adds `b`, a third `c`: `model-2026-12-08b`.
 
 | Repository | Files |
 | --- | --- |
-| `rails49/detector` | `detector.onnx` (FP32, for the occupancy service), `detector_int8.ort` (INT8, for the browser), `detector.json` |
-| `rails49/classifier` | `classifier.onnx`, `classifier.json` |
+| `rails49/detector` | `detector.onnx` (FP32, for the occupancy service), `detector.json`, `predictions.json` |
+| `rails49/classifier` | `classifier.onnx`, `classifier.json`, `scored-positions.json` |
 
 Each file keeps its name in every model tag. Renovate finds a pinned file in
 a new model tag by its name. The publisher gives the trained files these names
@@ -21,13 +21,19 @@ before attaching them. The classifier's `uv run train` writes
 `runs/baseline/<size>.onnx` and the JSON file beside it, the main model, with
 a pair for each fold beside them that a model tag does not hold. The
 detector's `detector/export_onnx.py` writes
-`detector.onnx`, `detector.json` and `detector_int8.ort` in `detector/models/`,
-with intermediate files beside them that a model tag does not hold.
+`detector.onnx` and `detector.json` in `detector/models/`, with intermediate
+files beside them that a model tag does not hold.
+
+The findings file is the run's score of the model on the held-out images, the
+file a person reviews labels with. The detector's is the run's
+`predictions.json`, which the occupancy service fetches for label review; the
+classifier's is the run's `scored-positions.json`. Neither is a pinned model
+file. The format of each is its trainer's.
 
 The JSON file holds the values a runtime needs beside the model, and a
 `format` field. Each runtime defines the one `format` value it reads, and
 refuses a JSON file that states another, or none, so the JSON file must state
-that value. Where each runtime gives it: for both detector runtimes, detector's
+that value. Where each runtime gives it: for the detector runtime, detector's
 [`SPEC.md` § The JSON file beside a model](https://github.com/rails49/detector/blob/main/SPEC.md#the-json-file-beside-a-model);
 for `rails49-classifier`, classifier's
 [README § Python package](https://github.com/rails49/classifier#python-package).
@@ -66,8 +72,9 @@ Both trainers follow these rules. The words are in
   last weights. It predicts its own fold. The main model predicts the held-out
   images.
 - Each run scores the newest model tag of its repository on the held-out list,
-  with the code that scores the new model. Figures are given per archive and
-  in total. With no model tag, the run says so.
+  with the code that scores the new model. Figures are given per archive, per
+  pose and in total. A pose is the camera position the images of an archive
+  share ([`GLOSSARY.md`](../GLOSSARY.md)). With no model tag, the run says so.
 - Each run writes its predictions to a file in its run directory, in the format
   occupancy defines
   ([rails49/occupancy#437](https://github.com/rails49/occupancy/issues/437)).
@@ -81,7 +88,7 @@ checkout, with the files under their model tag names:
 
 ```bash
 gh release create model-2026-12-08 --title model-2026-12-08 --notes-file notes.md \
-  detector/models/detector.onnx detector/models/detector_int8.ort detector/models/detector.json
+  detector/models/detector.onnx detector/models/detector.json detector/runs/<name>/predictions.json
 ```
 
 No workflow publishes a model: CI has no model.
@@ -98,20 +105,12 @@ https://github.com/rails49/<repository>/releases/download/<model tag>/<file>#sha
 | Consumer | Where | Pins |
 | --- | --- | --- |
 | occupancy-service | `deploy/service.Dockerfile` | `detector.onnx`, `detector.json`, `classifier.onnx`, `classifier.json` |
-| occupancy | `ui/modelCopy.ts` | `detector_int8.ort`, `detector.json` |
 
 In a Dockerfile a pin is an `ARG`:
 
 ```dockerfile
 ARG DETECTOR_ONNX=https://github.com/rails49/detector/releases/download/model-2026-12-08/detector.onnx#sha256=0f3c9b1e6d2a4c8e7b5f1a9d3e6c2b8f4a7d1e5c9b3f6a2d8e4c1b7f5a9d3e6c
 ARG DETECTOR_JSON=https://github.com/rails49/detector/releases/download/model-2026-12-08/detector.json#sha256=7a1d4e8b2c6f9a3d5e1b7c4f8a2d6e9b3c5f1a7d4e8b2c6f9a3d5e1b7c4f8a2d
-```
-
-In TypeScript it is a string constant:
-
-```ts
-export const DETECTOR_ORT =
-  'https://github.com/rails49/detector/releases/download/model-2026-12-08/detector_int8.ort#sha256=3b8e1f5a9c2d6e4b7f1a3c8d5e9b2f6a4c7d1e8b3f5a9c2d6e4b7f1a3c8d5e9b';
 ```
 
 The URL and its sha256 stay on one line. A model's pins in one consumer name
@@ -133,9 +132,7 @@ the model tag URL. The model tag URL is the pin with
 
 A consumer may leave its detector pins empty. What it builds then is in its
 own doc: occupancy-service's
-[README § Models](https://github.com/rails49/occupancy-service#models), and
-occupancy's
-[`docs/SYSTEM.md` § The model](https://github.com/rails49/occupancy/blob/main/docs/SYSTEM.md#the-model).
+[README § Models](https://github.com/rails49/occupancy-service#models).
 Renovate moves only a pin that is set; a person sets the first one.
 
 ## Try an unpublished model on a box

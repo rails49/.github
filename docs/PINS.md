@@ -9,7 +9,7 @@ repository's root.
 
 | Pin | Where | Source |
 | --- | --- | --- |
-| r49, detector | `@rails49/*` in occupancy's pnpm catalog | npm |
+| r49 | `@rails49/r49` in occupancy's pnpm catalog | npm |
 | r49, classifier | `rails49-*==<version>` in occupancy-service's `pyproject.toml` | PyPI |
 | detector | `ARG DETECTOR_VERSION=<version>` in occupancy-service's `deploy/service.Dockerfile` | PyPI's `rails49-detector` |
 | occupancy | `OCCUPANCY_COMMIT: <commit>` in occupancy-service's `compose.yaml` | the head of `rails49/occupancy`'s `main` |

@@ -12,13 +12,14 @@ mean starting fresh.
 
 - **[occupancy](https://github.com/rails49/occupancy)** (alpha) —
   camera-based track occupancy detection. Photograph the layout, mark the cars
-  and the sensors, and watch occupancy live, entirely in your browser. No
+  and the sensors, and watch occupancy live in your browser, from the occupancy
+  service on a box with the camera. No
   trained model is published yet, so the live view shows every sensor as
   unknown. Calibration is in dots-per-track. The goal is a model trained on one
   layout that transfers to another regardless of gauge, from Z through G.
 - **[detector](https://github.com/rails49/detector)** (alpha) — the model
-  behind occupancy: training-data export, training, and the browser runtime,
-  published as [`@rails49/detector`](https://www.npmjs.com/package/@rails49/detector).
+  behind occupancy: training-data export, training, and the Python runtime,
+  published as [`rails49-detector`](https://pypi.org/project/rails49-detector/).
   No model has been released.
 - **[r49](https://github.com/rails49/r49)** (alpha) — the community corpus
   of `.r49` layout archives: photographs, scale calibration, sensor points,

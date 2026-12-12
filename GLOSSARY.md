@@ -74,6 +74,18 @@ consumer pins a model by its model tag
 ([docs/MODELS.md](docs/MODELS.md)).
 _Avoid_: model release, model version
 
+**Label file**:
+`r49`'s word, owned by its [GLOSSARY.md](https://github.com/rails49/r49/blob/main/GLOSSARY.md).
+
+**Sensors file**:
+`r49`'s word, owned by its [GLOSSARY.md](https://github.com/rails49/r49/blob/main/GLOSSARY.md).
+
+**Reference image**:
+`r49`'s word, owned by its [GLOSSARY.md](https://github.com/rails49/r49/blob/main/GLOSSARY.md).
+
+**Pose**:
+`occupancy`'s word, owned by its [GLOSSARY.md](https://github.com/rails49/occupancy/blob/main/GLOSSARY.md).
+
 **Door**:
 The one thing in front of everything a browser reaches on a box. It holds the
 certificate for every label under the installation's name and sends each

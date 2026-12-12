@@ -1,5 +1,7 @@
 # Each UI has an origin of its own, at a label or a UI port
 
+*Superseded in part by [rails49/occupancy#455](https://github.com/rails49/occupancy/issues/455): `occupancy` has no cloud copy, and rule 3's cloud copy and the cloud copy's row in the table are gone.*
+
 Resolves [rails49/installation#53](https://github.com/rails49/installation/issues/53).
 Supersedes
 [ADR-0007](0007-an-installation-is-a-name-and-every-ui-is-a-label-under-it.md)

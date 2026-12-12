@@ -16,7 +16,6 @@ mean starting fresh.
   trained model is published yet, so the live view shows every sensor as
   unknown. Calibration is in dots-per-track. The goal is a model trained on one
   layout that transfers to another regardless of gauge, from Z through G.
-  [Launch the app](https://occupancy.rails49.org)
 - **[detector](https://github.com/rails49/detector)** (alpha) — the model
   behind occupancy: training-data export, training, and the browser runtime,
   published as [`@rails49/detector`](https://www.npmjs.com/package/@rails49/detector).
